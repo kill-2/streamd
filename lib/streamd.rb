@@ -2,7 +2,7 @@ require 'tty-live'
 require 'glamour'
 
 module Streamd
-  VERSION = "0.1.0"
+  VERSION = "0.1.1"
 
   def self.print(stream)
     whole = ""
@@ -39,5 +39,7 @@ module Streamd
         current.clear
       end
     end
+
+    whole
   end
 end
