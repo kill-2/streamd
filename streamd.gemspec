@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "lib/streamd"
+require_relative "lib/streamd/version"
 
 Gem::Specification.new do |spec|
   spec.name = "streamd"
@@ -29,6 +29,8 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "glamour", "~> 0.2.2"
+  spec.add_dependency "redcarpet", "~> 3.6.1"
+  spec.add_dependency "terminal-table", "~> 4.0.0"
   spec.add_dependency "tty-live", "~> 0.1.1"
 
   # For more information and examples about making a new gem, check out our
