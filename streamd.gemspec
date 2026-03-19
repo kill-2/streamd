@@ -28,10 +28,10 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "glamour", "~> 0.2.2"
   spec.add_dependency "redcarpet", "~> 3.6.1"
   spec.add_dependency "terminal-table", "~> 4.0.0"
   spec.add_dependency "tty-live", "~> 0.1.1"
+  spec.add_dependency "rouge", "~> 4.7.0"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html

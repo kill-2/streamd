@@ -3,14 +3,13 @@ require 'redcarpet'
 require 'delegate'
 
 module Streamd
-  class FixedStyle < SimpleDelegator
-    VERTICALS = [' '] * 3
-    HORIZONTALS = ['─'] * 6
-    def vertical; VERTICALS; end
-    def horizontal(_); HORIZONTALS; end
-  end
-
-  class Renderer < Redcarpet::Render::Base
+  class Table < Redcarpet::Render::Base
+    class FixedStyle < SimpleDelegator
+      VERTICALS = [' '] * 3
+      HORIZONTALS = ['─'] * 6
+      def vertical; VERTICALS; end
+      def horizontal(_); HORIZONTALS; end
+    end
 
     # ANSI color codes
     BOLD = "\033[1m"
@@ -40,7 +39,7 @@ module Streamd
         t.rows = body.split("\n").map{|row| row[1..-1].split('|')}
         t.style = { :border_top => false, :border_bottom => false }
         t.instance_variable_set(:@style, FixedStyle.new(t.style))
-      end.to_s + "\n\n"
+      end.to_s
     end
 
     def table_row(content)
